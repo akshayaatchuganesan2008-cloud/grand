@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1797966416512,
+    "name": "chicken biriyani",
+    "price": 200,
+    "stock": 23
+  },
+  {
+    "id": 1797966435467,
+    "name": "chicken noodles",
+    "price": 120,
+    "stock": 19
+  },
+  {
+    "id": 1797966454510,
+    "name": "chicken fried rice",
+    "price": 120,
+    "stock": 20
+  },
+  {
+    "id": 1797966471086,
+    "name": "parotaa",
+    "price": 20,
+    "stock": 49
+  }
+]

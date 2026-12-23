@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GRANDÉ | Hotel Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">GRANDÉ</h2>
+        <p class="subtitle">HOTEL MANAGEMENT</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#products">Products</a>
+            <a href="#billing">Billing</a>
+            <a href="#orders">Orders</a>
+            <a href="#reports">Sales Reports</a>
+        </nav>
+
+        <p class="sidebar-footer">
+            Premium Management System
+        </p>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header>
+            <div>
+                <h1>Hotel Dashboard</h1>
+                <p>Manage your hotel operations</p>
+            </div>
+
+            <div class="admin">
+                Administrator
+                <span class="avatar">A</span>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <p>WELCOME TO GRANDÉ</p>
+
+                    <h2>
+                        Manage Your Hotel<br>
+                        With Excellence.
+                    </h2>
+
+                    <span>
+                        Your business, beautifully managed.
+                    </span>
+                </div>
+
+                <div class="welcome-icon">✦</div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total Revenue</p>
+                    <h2 id="revenue">₹0</h2>
+                    <span>All generated bills</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h2 id="orderCount">0</h2>
+                    <span>Orders created</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Products</p>
+                    <h2 id="productCount">0</h2>
+                    <span>Menu items</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending Orders</p>
+                    <h2 id="pendingCount">0</h2>
+                    <span>Awaiting completion</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT MANAGEMENT -->
+        <section id="products" class="panel section">
+
+            <h2>Product Management</h2>
+
+            <input
+                type="search"
+                id="searchProduct"
+                placeholder="Search products..."
+                oninput="searchProducts()"
+            >
+
+            <div class="product-form">
+
+                <input
+                    id="productName"
+                    type="text"
+                    placeholder="Product name"
+                >
+
+                <input
+                    id="productPrice"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Price ₹"
+                >
+
+                <input
+                    id="productStock"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Stock"
+                >
+
+                <button type="button" onclick="addProduct()">
+                    + Add Product
+                </button>
+
+            </div>
+
+            <div id="productList">
+                No products added.
+            </div>
+
+        </section>
+
+
+        <!-- BILLING -->
+        <section id="billing" class="panel section">
+
+            <h2>Customer Billing</h2>
+
+            <div class="product-form">
+
+                <input
+                    id="customerName"
+                    type="text"
+                    placeholder="Customer name"
+                >
+
+                <input
+                    id="customerPhone"
+                    type="tel"
+                    placeholder="WhatsApp number with country code"
+                >
+
+            </div>
+
+
+            <div class="product-form">
+
+                <select id="billProduct">
+                    <option value="">Select Product</option>
+                </select>
+
+                <input
+                    id="billQuantity"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                    placeholder="Quantity"
+                >
+
+                <button type="button" onclick="addToBill()">
+                    Add Item
+                </button>
+
+            </div>
+
+
+            <!-- BILL ITEMS -->
+            <div id="billItems">
+                No items added.
+            </div>
+
+
+            <h2 class="total">
+                Total: ₹<span id="billTotal">0</span>
+            </h2>
+
+
+            <!-- BILL ACTIONS -->
+            <div class="product-form">
+
+                <button type="button" onclick="generateBill()">
+                    Generate Bill
+                </button>
+
+                <button type="button" onclick="printBill()">
+                    Print Invoice
+                </button>
+
+                <button type="button" onclick="shareWhatsApp()">
+                    WhatsApp
+                </button>
+
+                <button type="button" onclick="sendEmail()">
+                    Email
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDER MANAGEMENT -->
+        <section id="orders" class="panel section">
+
+            <h2>Order Management</h2>
+
+            <div id="orderList">
+                No orders yet.
+            </div>
+
+        </section>
+
+
+        <!-- SALES REPORTS -->
+        <section id="reports" class="panel section">
+
+            <h2>Sales Reports</h2>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <p>Total Sales</p>
+                    <h2 id="reportRevenue">₹0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Orders</p>
+                    <h2 id="reportOrders">0</h2>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="updateReports()"
+            >
+                Refresh Reports
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 GRANDÉ Hotel Management System
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

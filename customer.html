@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRANDÉ | Online Order</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: block;
+            background: #111;
+            color: #f5f0e6;
+            padding: 25px;
+        }
+
+        .customer-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .customer-header h1 {
+            color: #d4af37;
+            font-size: 38px;
+        }
+
+        .customer-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .customer-panel {
+            background: #1c1c1c;
+            padding: 22px;
+            border: 1px solid #6d5720;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+
+        .menu-item {
+            background: #292929;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #55451e;
+        }
+
+        .menu-item h3 {
+            color: #d4af37;
+            margin-bottom: 8px;
+        }
+
+        .menu-item button {
+            margin-top: 12px;
+            width: 100%;
+        }
+
+        .customer-panel input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            background: #292929;
+            color: white;
+            border: 1px solid #6d5720;
+            border-radius: 6px;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #444;
+        }
+
+        .place-order {
+            width: 100%;
+            padding: 14px;
+            background: #d4af37;
+            color: black;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #d4af37;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="customer-header">
+    <h1>GRANDÉ</h1>
+    <p>Premium Food Ordering</p>
+</div>
+
+<div class="customer-container">
+
+    <section class="customer-panel">
+        <h2>Our Menu</h2>
+        <br>
+        <div class="menu-grid" id="menuList">
+            Loading menu...
+        </div>
+    </section>
+
+    <section class="customer-panel">
+        <h2>Your Cart</h2>
+        <div id="cartList">Your cart is empty.</div>
+        <h3 id="cartTotal">Total: ₹0</h3>
+    </section>
+
+    <section class="customer-panel">
+        <h2>Customer Details</h2>
+
+        <input id="customerName" type="text"
+            placeholder="Your Name">
+
+        <input id="customerPhone" type="tel"
+            placeholder="Phone Number">
+
+        <input id="customerAddress" type="text"
+            placeholder="Delivery Address">
+
+        <button class="place-order" onclick="placeOrder()">
+            PLACE ORDER
+        </button>
+
+        <p id="message"></p>
+    </section>
+
+</div>
+
+<script src="customer.js"></script>
+</body>
+</html>
